@@ -1,0 +1,43 @@
+{
+  "name": "snap-pdf",
+  "version": "0.1.0",
+  "description": "Generate PDFs from URLs or HTML with Puppeteer. Handles browser reuse, auth cookies, chart rendering, and Docker.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "pdf",
+    "puppeteer",
+    "html-to-pdf",
+    "report",
+    "headless-chrome"
+  ],
+  "author": "Nigel Kehler",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nigelkehler/snap-pdf"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "puppeteer": "^24.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
