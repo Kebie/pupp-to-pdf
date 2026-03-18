@@ -1,4 +1,4 @@
-import { generatePDF, closeBrowser } from '../src'
+import { generatePDF, closeBrowser } from 'pupp-to-pdf'
 import { writeFileSync } from 'fs'
 
 const invoiceHTML = `

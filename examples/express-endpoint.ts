@@ -4,7 +4,7 @@
  * POST /api/pdf { path: "/reports/q1-2026", filename: "Q1 Report.pdf" }
  */
 import express from 'express'
-import { createPDFEndpoint, closeBrowser } from '../src'
+import { createPDFEndpoint, closeBrowser } from 'pupp-to-pdf'
 
 const app = express()
 app.use(express.json())
