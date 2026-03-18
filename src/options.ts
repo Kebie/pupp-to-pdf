@@ -1,4 +1,4 @@
-import type { PDFOptions, CookieParam, PuppeteerLaunchOptions } from 'puppeteer'
+import type { PDFOptions, CookieParam, LaunchOptions } from 'puppeteer'
 
 export interface SnapPDFOptions {
   /**
@@ -46,7 +46,7 @@ export interface SnapPDFOptions {
   preferCSSPageSize?: boolean
 
   /** Puppeteer launch options override. */
-  launchOptions?: PuppeteerLaunchOptions
+  launchOptions?: LaunchOptions
 }
 
 export const DEFAULT_OPTIONS: Required<

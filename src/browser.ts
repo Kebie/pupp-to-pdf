@@ -1,10 +1,10 @@
-import puppeteer, { Browser, PuppeteerLaunchOptions } from 'puppeteer'
+import puppeteer, { Browser, LaunchOptions } from 'puppeteer'
 import { DOCKER_LAUNCH_ARGS } from './options'
 
 let browserInstance: Browser | null = null
 let launching: Promise<Browser> | null = null
 
-function defaultLaunchOptions(): PuppeteerLaunchOptions {
+function defaultLaunchOptions(): LaunchOptions {
   const executablePath = process.env.PUPPETEER_EXECUTABLE_PATH
   return {
     headless: true,
@@ -18,7 +18,7 @@ function defaultLaunchOptions(): PuppeteerLaunchOptions {
  * or if the previous one was disconnected.
  */
 export async function getBrowser(
-  overrides?: PuppeteerLaunchOptions,
+  overrides?: LaunchOptions,
 ): Promise<Browser> {
   if (browserInstance?.connected) {
     return browserInstance

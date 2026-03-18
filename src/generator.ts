@@ -34,7 +34,7 @@ export async function generatePDF(
       await page.goto(input, { waitUntil: 'networkidle0', timeout: 30_000 })
     } else {
       await page.setContent(input, {
-        waitUntil: 'networkidle0',
+        waitUntil: 'domcontentloaded',
         timeout: 30_000,
       })
     }
