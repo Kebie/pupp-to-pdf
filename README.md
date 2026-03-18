@@ -58,33 +58,33 @@ const pdf = await generatePDF('https://myapp.com/reports/dashboard', {
 | `preferCSSPageSize` | `boolean` | `true` | Let CSS `@page` override format |
 | `launchOptions` | `object` | — | Puppeteer launch overrides |
 
-## Express / Node Endpoint
+## Next.js API Route
 
-Drop-in handler that works with Express, Fastify, or plain `http.createServer`:
+Drop this into `app/api/pdf/route.ts`:
 
 ```typescript
-import express from 'express'
-import { createPDFEndpoint } from 'pupp-to-pdf'
+import { generatePDF } from 'pupp-to-pdf'
+import { NextRequest, NextResponse } from 'next/server'
 
-const app = express()
-app.use(express.json())
+export async function POST(req: NextRequest) {
+  const { url, filename } = await req.json()
 
-app.post('/api/pdf', createPDFEndpoint({
-  baseUrl: 'https://myapp.com',
-  allowedPaths: ['/reports/*', '/invoices/*'],
-  waitForTimeout: 1500,
-}) as any)
+  const pdf = await generatePDF(url, {
+    cookies: req.cookies.getAll().map((c) => ({
+      name: c.name,
+      value: c.value,
+      domain: new URL(url).hostname,
+    })),
+    waitForTimeout: 2000,
+  })
 
-app.listen(4000)
-```
-
-Then:
-
-```bash
-curl -X POST http://localhost:4000/api/pdf \
-  -H 'Content-Type: application/json' \
-  -d '{"path": "/reports/q1-2026", "filename": "Q1 Report.pdf"}' \
-  --output report.pdf
+  return new NextResponse(pdf, {
+    headers: {
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename="${filename || 'download.pdf'}"`,
+    },
+  })
+}
 ```
 
 ## Docker
