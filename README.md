@@ -6,7 +6,7 @@ Generate PDFs from URLs or HTML with Puppeteer (headless browser). Used to get c
 ## Install
 
 ```bash
-npm install pupp-to-pdf
+npm install Kebie/pupp-to-pdf
 ```
 
 Puppeteer is a peer dependency and will install Chromium automatically. If you're running in Docker or CI, see the [Docker section](#docker) below.
