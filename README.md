@@ -14,7 +14,7 @@ Puppeteer is a peer dependency and will install Chromium automatically. If you'r
 ## Example
 
 ```typescript
-import { generatePDF, closeBrowser } from 'pupp-to-pdf'
+import { generatePDF } from 'pupp-to-pdf'
 import { writeFileSync } from 'fs'
 
 // From a URL
@@ -24,9 +24,6 @@ writeFileSync('page.pdf', pdf)
 // From an HTML string
 const invoice = await generatePDF('<html><body><h1>Invoice #42</h1></body></html>')
 writeFileSync('invoice.pdf', invoice)
-
-// Don't forget to close when you're done
-await closeBrowser()
 ```
 
 ## Authenticated Pages
@@ -101,15 +98,14 @@ pupp-to-pdf picks up `PUPPETEER_EXECUTABLE_PATH` automatically and uses Docker-s
 
 ## Browser Lifecycle
 
-pupp-to-pdf reuses a single browser instance across calls for performance. It auto-reconnects if the browser crashes. For clean shutdown:
+pupp-to-pdf reuses a single Chromium instance across calls so you're not paying the ~1-2s startup cost every time. Pages are opened and closed per call, the browser stays warm in the background.
+
+It cleans up automatically when your process exits. If you need to explicitly kill it (e.g. in a script), you can:
 
 ```typescript
 import { closeBrowser } from 'pupp-to-pdf'
 
-process.on('SIGTERM', async () => {
-  await closeBrowser()
-  process.exit(0)
-})
+await closeBrowser()
 ```
 
 ## License

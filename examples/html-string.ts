@@ -1,4 +1,4 @@
-import { generatePDF, closeBrowser } from 'pupp-to-pdf'
+import { generatePDF } from 'pupp-to-pdf'
 import { writeFileSync } from 'fs'
 
 const invoiceHTML = `
@@ -41,8 +41,6 @@ async function main() {
 
   writeFileSync('invoice.pdf', pdf)
   console.log('Saved invoice.pdf')
-
-  await closeBrowser()
 }
 
 main().catch(console.error)

@@ -1,4 +1,4 @@
-import { generatePDF, closeBrowser } from 'pupp-to-pdf'
+import { generatePDF } from 'pupp-to-pdf'
 import { writeFileSync } from 'fs'
 
 async function main() {
@@ -22,8 +22,6 @@ async function main() {
 
   writeFileSync('report.pdf', pdf)
   console.log('Saved report.pdf')
-
-  await closeBrowser()
 }
 
 main().catch(console.error)
